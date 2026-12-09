@@ -1,0 +1,885 @@
+@import "@xyflow/react/dist/style.css";
+
+.canvas-space-root {
+  color-scheme: dark;
+  /* Canvas-local radius scale mirrors the app design tokens. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 999px;
+  --canvas-surface-bg: #0f0f0f;
+  --canvas-panel-bg: rgba(17, 17, 19, 0.92);
+  --canvas-panel-border: #27272a;
+  --canvas-menu-bg: rgba(20, 20, 21, 0.96);
+  --canvas-node-bg: #18181b;
+  --canvas-node-border: #27272a;
+  --canvas-border-subtle: #27272a;
+  --canvas-border-strong: #3f3f46;
+  --canvas-selection-frame-offset: 16px;
+  --canvas-selection-frame-radius: 7px;
+  --canvas-selection-frame-background: rgb(255 255 255 / 0.05);
+  --canvas-selection-frame-color: #4f4f4f;
+  --canvas-selection-frame-stroke: 0.5px;
+  --canvas-selection-frame-dash: 4px;
+  --canvas-selection-frame-gap: 4px;
+  --canvas-field-bg: #09090b;
+  --canvas-field-border: #27272a;
+  --canvas-text-primary: #f4f4f5;
+  --canvas-text-secondary: #d4d4d8;
+  --canvas-text-muted: #71717a;
+  --canvas-text-disabled: #52525b;
+  --canvas-accent: #4f46e5;
+  --canvas-port-text: #f59e0a;
+  --canvas-port-image: #4f46e5;
+  --canvas-port-fallback: var(--canvas-accent);
+  --canvas-port-text-rgb: 245 158 10;
+  --canvas-port-image-rgb: 79 70 229;
+  --canvas-port-fallback-rgb: 79 70 229;
+  --canvas-port-handle-size: 28px;
+  --canvas-port-dot-size: 16px;
+  --canvas-control-border: #27272a;
+  --canvas-control-bg: #111113;
+  --canvas-control-hover-bg: #15151a;
+  --canvas-edge-control-hover-border: #a1a1aa;
+  --canvas-control-size: 34px;
+  --canvas-control-radius: 17px;
+  --canvas-control-gap: 0px;
+  --canvas-edge-control-size: 28px;
+  --canvas-edge-control-radius: 14px;
+  --canvas-node-tone-text: #f59e0b;
+  --canvas-node-tone-text-bg: rgba(245, 158, 11, 0.14);
+  --canvas-node-tone-input: #1dd962;
+  --canvas-node-tone-input-bg: rgba(29, 217, 98, 0.12);
+  --canvas-node-tone-generate: #818cf8;
+  --canvas-node-tone-generate-bg: rgba(129, 140, 248, 0.14);
+  --canvas-node-tone-edit: #38bdf8;
+  --canvas-node-tone-edit-bg: rgba(56, 189, 248, 0.13);
+  --canvas-node-tone-utility: #2dd4bf;
+  --canvas-node-tone-utility-bg: rgba(45, 212, 191, 0.13);
+  --canvas-status-info: #93c5fd;
+  --canvas-status-info-bg: rgba(59, 130, 246, 0.12);
+  --canvas-status-info-border: rgba(147, 197, 253, 0.22);
+  --canvas-status-success: #86efac;
+  --canvas-status-success-bg: rgba(34, 197, 94, 0.12);
+  --canvas-status-success-border: rgba(134, 239, 172, 0.22);
+  --canvas-status-warning: #fde68a;
+  --canvas-status-warning-bg: rgba(245, 158, 11, 0.13);
+  --canvas-status-warning-border: rgba(253, 230, 138, 0.24);
+  --canvas-status-error: #fca5a5;
+  --canvas-status-error-bg: rgba(239, 68, 68, 0.13);
+  --canvas-status-error-border: rgba(252, 165, 165, 0.24);
+  --canvas-status-frozen: #67e8f9;
+  --canvas-status-frozen-bg: rgba(6, 182, 212, 0.12);
+  --canvas-status-frozen-border: rgba(103, 232, 249, 0.24);
+  --canvas-resize-corner-hit-size: 84px;
+  --canvas-resize-corner-arc-size: 30px;
+  --canvas-resize-corner-arc-stroke: 5px;
+  --canvas-resize-corner-gap: 2px;
+  --canvas-resize-corner-offset: calc(var(--canvas-resize-corner-gap) + var(--canvas-resize-corner-hit-size) / 2 + var(--canvas-resize-corner-arc-size) / 6 + var(--canvas-resize-anchor-border-width));
+  --canvas-resize-corner-color: #4f46e5;
+  --canvas-resize-corner-hover-opacity: 1;
+  --canvas-resize-corner-active-opacity: 1;
+  --canvas-resize-anchor-border-width: 0px;
+}
+
+.canvas-space-root .canvas-space-canvas-surface,
+.canvas-space-root .canvas-space-canvas-surface .react-flow {
+  background-color: var(--canvas-surface-bg);
+}
+
+.canvas-space-root .react-flow__edges svg {
+  max-width: none;
+}
+
+.canvas-space-root .react-flow__background {
+  background-color: transparent !important;
+}
+
+.canvas-space-root .react-flow__node {
+  overflow: visible;
+}
+
+.canvas-space-root .react-flow__nodesselection-rect {
+  box-sizing: border-box;
+  overflow: visible;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.canvas-space-root .react-flow__selection {
+  box-sizing: border-box;
+  overflow: visible;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.canvas-space-root .canvas-user-selection-frame {
+  pointer-events: none;
+  position: absolute;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+  z-index: 7;
+}
+
+.canvas-space-root .canvas-user-selection-frame-backdrop {
+  fill: var(--canvas-selection-frame-background);
+}
+
+.canvas-space-root .canvas-user-selection-frame-outline {
+  fill: none;
+  stroke: var(--canvas-selection-frame-color);
+  stroke-width: var(--canvas-selection-frame-stroke);
+  stroke-dasharray: var(--canvas-selection-frame-dash) var(--canvas-selection-frame-gap);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.canvas-space-root .canvas-multi-selection-frame {
+  pointer-events: none;
+  position: absolute;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+  z-index: 4;
+}
+
+.canvas-space-root .canvas-multi-selection-frame-backdrop {
+  fill: var(--canvas-selection-frame-background);
+}
+
+.canvas-space-root .canvas-multi-selection-frame-outline {
+  fill: none;
+  stroke: var(--canvas-selection-frame-color);
+  stroke-width: var(--canvas-selection-frame-stroke);
+  stroke-dasharray: var(--canvas-selection-frame-dash) var(--canvas-selection-frame-gap);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.canvas-space-root [data-canvas-tool="pointer"] .react-flow__pane,
+.canvas-space-root [data-canvas-tool="pointer"] .react-flow__renderer,
+.canvas-space-root [data-canvas-tool="pointer"] .react-flow__selectionpane {
+  cursor: default !important;
+}
+
+.canvas-space-root [data-canvas-tool="hand"] .react-flow__pane {
+  cursor: grab !important;
+}
+
+.canvas-space-root [data-canvas-tool="hand"] .react-flow__pane:active {
+  cursor: grabbing !important;
+}
+
+.canvas-space-root .react-flow__handle {
+  z-index: 30 !important;
+  display: flex !important;
+  width: var(--canvas-control-size) !important;
+  height: var(--canvas-control-size) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 2px solid var(--canvas-control-border) !important;
+  border-radius: 999px !important;
+  /* 使用 background-color 长写属性，避免 background 简写覆盖 port handle 的 background-color */
+  background-color: var(--canvas-control-bg) !important;
+  background-image: none !important;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    opacity 160ms ease;
+  overflow: visible;
+}
+
+.canvas-space-root .react-flow__handle > * {
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.canvas-space-root [data-canvas-port] {
+  --canvas-current-port-color: var(--canvas-port-fallback);
+  --canvas-current-port-rgb: var(--canvas-port-fallback-rgb);
+  width: var(--canvas-port-handle-size) !important;
+  height: var(--canvas-port-handle-size) !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
+  /* Outer rings use the typed port color at 20% opacity in every state. */
+  background-color: rgb(var(--canvas-current-port-rgb) / 0.2) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  transition:
+    background-color 160ms ease-out,
+    opacity 160ms ease-out !important;
+}
+
+.canvas-space-root [data-canvas-port-visual] {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-space-root [data-canvas-port-kind="text"] {
+  --canvas-current-port-color: var(--canvas-port-text);
+  --canvas-current-port-rgb: var(--canvas-port-text-rgb);
+}
+
+.canvas-space-root [data-canvas-port-kind="image"] {
+  --canvas-current-port-color: var(--canvas-port-image);
+  --canvas-current-port-rgb: var(--canvas-port-image-rgb);
+}
+
+.canvas-space-root [data-canvas-port-dot] {
+  display: block;
+  width: var(--canvas-port-dot-size);
+  height: var(--canvas-port-dot-size);
+  border-radius: 999px;
+  background-color: var(--canvas-current-port-color);
+  opacity: 0.92;
+  transition:
+    opacity 160ms ease-out,
+    background-color 160ms ease-out;
+}
+
+.canvas-space-root .react-flow__node:hover [data-canvas-port],
+.canvas-space-root .react-flow__node.selected [data-canvas-port],
+.canvas-space-root [data-canvas-port][data-canvas-port-connected],
+.canvas-space-root [data-canvas-port].connectingfrom,
+.canvas-space-root [data-canvas-port].connectingto,
+.canvas-space-root [data-canvas-port].valid,
+.canvas-space-root [data-canvas-node-connected] [data-canvas-port],
+.canvas-space-root [data-canvas-node-borderless]:has(.canvas-resize-corner-active) [data-canvas-port],
+.canvas-space-root [data-canvas-node-image]:has(.canvas-resize-corner-active) [data-canvas-port] {
+  background-color: rgb(var(--canvas-current-port-rgb) / 0.2) !important;
+}
+
+.canvas-space-root .react-flow__node.selected [data-canvas-port-dot],
+.canvas-space-root [data-canvas-port].connectingfrom [data-canvas-port-dot],
+.canvas-space-root [data-canvas-port].connectingto [data-canvas-port-dot],
+.canvas-space-root [data-canvas-port].valid [data-canvas-port-dot] {
+  opacity: 1;
+}
+
+.canvas-space-root .react-flow__node:hover .react-flow__handle:not([data-canvas-port]),
+.canvas-space-root .react-flow__node.selected .react-flow__handle:not([data-canvas-port]) {
+  border-color: var(--canvas-accent) !important;
+  background-color: var(--canvas-control-hover-bg) !important;
+}
+
+.canvas-space-root [data-canvas-node-pill-range-input] {
+  appearance: none;
+  height: 20px;
+}
+
+.canvas-space-root [data-canvas-node-pill-range-input]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.88), rgba(79, 70, 229, 0.28));
+}
+
+.canvas-space-root [data-canvas-node-pill-range-input]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  height: 14px;
+  width: 14px;
+  border: 2px solid #0f0f0f;
+  border-radius: 999px;
+  background: #f4f4f5;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.canvas-space-root [data-canvas-node-pill-range-input]::-moz-range-track {
+  height: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.88), rgba(79, 70, 229, 0.28));
+}
+
+.canvas-space-root [data-canvas-node-pill-range-input]::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border: 2px solid #0f0f0f;
+  border-radius: 999px;
+  background: #f4f4f5;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.canvas-space-root [data-canvas-node-image-tools-card] [data-canvas-node-pill-range] {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.canvas-space-root [data-canvas-node-image-tools-card] [data-canvas-node-pill-range-input]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.78), rgba(49, 42, 118, 0.72));
+}
+
+.canvas-space-root [data-canvas-node-image-tools-card] [data-canvas-node-pill-range-input]::-webkit-slider-thumb {
+  margin-top: -8px;
+  height: 20px;
+  width: 20px;
+  border: 4px solid #111111;
+  background: #8a8a8a;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
+}
+
+.canvas-space-root [data-canvas-node-image-tools-card] [data-canvas-node-pill-range-input]::-moz-range-track {
+  height: 4px;
+  background: linear-gradient(90deg, rgba(79, 70, 229, 0.78), rgba(49, 42, 118, 0.72));
+}
+
+.canvas-space-root [data-canvas-node-image-tools-card] [data-canvas-node-pill-range-input]::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border: 4px solid #111111;
+  background: #8a8a8a;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
+}
+
+/* ShinyButton-style success pulse using a rotating conic border. */
+
+/* Register custom properties so the gradient angle can animate. */
+@property --canvas-pulse-gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --canvas-pulse-gradient-percent {
+  syntax: "<percentage>";
+  initial-value: 6%;
+  inherits: false;
+}
+
+.canvas-space-root [data-canvas-node-success-pulse] {
+  --canvas-success-pulse-duration: 680ms;
+  --canvas-success-pulse-radius: 28px;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--canvas-success-pulse-radius);
+  pointer-events: none;
+}
+
+/* Soft outer border glow. */
+.canvas-space-root [data-canvas-node-success-pulse-glow] {
+  opacity: 0;
+  border-radius: inherit;
+  box-shadow:
+    0 0 12px 2px rgba(129, 140, 248, 0.18),
+    0 0 28px 4px rgba(79, 70, 229, 0.13),
+    inset 0 0 12px 2px rgba(129, 140, 248, 0.06);
+  animation: canvas-pulse-glow-fade var(--canvas-success-pulse-duration)
+    ease-out forwards;
+}
+
+/* Inner beam border rendered by a rotating conic gradient. */
+.canvas-space-root [data-canvas-node-success-pulse-beam] {
+  --beam-border-width: 2px;
+  border-radius: inherit;
+  opacity: 0;
+  /* Padding plus masks keep only the border region visible. */
+  padding: var(--beam-border-width);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  /* The conic gradient creates the focused highlight beam. */
+  background: conic-gradient(
+    from var(--canvas-pulse-gradient-angle),
+    transparent,
+    rgba(79, 70, 229, 0.65) var(--canvas-pulse-gradient-percent),
+    rgba(129, 140, 248, 0.88) calc(var(--canvas-pulse-gradient-percent) * 1.6),
+    rgba(232, 236, 255, 0.98) calc(var(--canvas-pulse-gradient-percent) * 2),
+    rgba(129, 140, 248, 0.88) calc(var(--canvas-pulse-gradient-percent) * 2.4),
+    rgba(79, 70, 229, 0.65) calc(var(--canvas-pulse-gradient-percent) * 3),
+    transparent calc(var(--canvas-pulse-gradient-percent) * 4)
+  );
+  /* Extra drop shadows amplify the border glow. */
+  filter:
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.36))
+    drop-shadow(0 0 14px rgba(129, 140, 248, 0.34))
+    drop-shadow(0 0 22px rgba(79, 70, 229, 0.22));
+  animation:
+    canvas-pulse-beam-rotate var(--canvas-success-pulse-duration)
+      cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    canvas-pulse-beam-fade var(--canvas-success-pulse-duration)
+      ease-out forwards;
+}
+
+/* Rotate slightly beyond one full turn for a more natural sweep. */
+@keyframes canvas-pulse-beam-rotate {
+  0% {
+    --canvas-pulse-gradient-angle: 0deg;
+  }
+
+  100% {
+    --canvas-pulse-gradient-angle: 420deg;
+  }
+}
+
+/* Fade the beam in quickly, hold it briefly, then fade out. */
+@keyframes canvas-pulse-beam-fade {
+  0% {
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  78% {
+    opacity: 0.92;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Outer glow opacity. */
+@keyframes canvas-pulse-glow-fade {
+  0% {
+    opacity: 0;
+  }
+
+  14% {
+    opacity: 0.82;
+  }
+
+  68% {
+    opacity: 0.38;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.canvas-space-root .react-flow__handle:not([data-canvas-port]).connectingfrom,
+.canvas-space-root .react-flow__handle:not([data-canvas-port]).connectingto,
+.canvas-space-root .react-flow__handle:not([data-canvas-port]).valid {
+  border-color: var(--canvas-accent) !important;
+  background-color: var(--canvas-control-hover-bg) !important;
+}
+
+/* Borderless node: border transitions */
+.canvas-space-root [data-canvas-node-borderless] {
+  border-color: transparent !important;
+  background: transparent !important;
+  --canvas-resize-anchor-border-width: 0px;
+  outline-color: transparent;
+  transition:
+    background-color 500ms ease-out,
+    outline-color 500ms ease-out !important;
+}
+
+/* Borderless node: legacy handles hidden by default, 500ms fade-in on hover */
+.canvas-space-root [data-canvas-node-borderless] .react-flow__handle:not([data-canvas-port]) {
+  opacity: 0 !important;
+  transition:
+    border-color 500ms ease-out,
+    background-color 500ms ease-out,
+    opacity 500ms ease-out !important;
+}
+
+.canvas-space-root [data-canvas-node-borderless]:hover .react-flow__handle:not([data-canvas-port]),
+.canvas-space-root .react-flow__node:hover [data-canvas-node-borderless] .react-flow__handle:not([data-canvas-port]) {
+  opacity: 1 !important;
+}
+
+.canvas-space-root [data-canvas-node-borderless]:hover .react-flow__handle:not([data-canvas-port]),
+.canvas-space-root .react-flow__node:hover [data-canvas-node-borderless] .react-flow__handle:not([data-canvas-port]) {
+  border-color: var(--canvas-accent) !important;
+  background-color: var(--canvas-control-hover-bg) !important;
+}
+
+.canvas-space-root [data-canvas-node-borderless]:hover .react-flow__handle > *,
+.canvas-space-root .react-flow__node:hover [data-canvas-node-borderless] .react-flow__handle > * {
+  opacity: 1;
+}
+
+.canvas-space-root [data-canvas-node-borderless]:has(.canvas-resize-corner-active) {
+  outline-color: var(--canvas-accent);
+}
+
+.canvas-space-root .react-flow__node.selected [data-canvas-node-borderless] .react-flow__handle:not([data-canvas-port]) {
+  opacity: 1 !important;
+}
+
+.canvas-space-root .react-flow__node.selected [data-canvas-node-borderless] .react-flow__handle:not([data-canvas-port]) {
+  border-color: var(--canvas-accent) !important;
+  background-color: var(--canvas-control-hover-bg) !important;
+}
+
+.canvas-space-root [data-canvas-node-borderless]:has(.canvas-resize-corner-active) .react-flow__handle:not([data-canvas-port]) {
+  opacity: 1 !important;
+}
+
+.canvas-space-root [data-canvas-node-borderless]:has(.canvas-resize-corner-active) .react-flow__handle:not([data-canvas-port]) {
+  border-color: var(--canvas-accent) !important;
+  background-color: var(--canvas-control-hover-bg) !important;
+}
+
+.canvas-space-root .react-flow__node.selected [data-canvas-node-borderless] .react-flow__handle > * {
+  opacity: 1;
+}
+
+.canvas-space-root [data-canvas-node-borderless]:has(.canvas-resize-corner-active) .react-flow__handle > * {
+  opacity: 1;
+}
+
+.canvas-space-root [data-canvas-node-borderless] .canvas-image-node-overlay,
+.canvas-space-root [data-canvas-node-image-input-actions] .canvas-image-node-overlay {
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out,
+    background-color 500ms ease-out;
+}
+
+.canvas-space-root [data-canvas-node-borderless]:hover .canvas-image-node-overlay,
+.canvas-space-root .react-flow__node:hover [data-canvas-node-borderless] .canvas-image-node-overlay,
+.canvas-space-root .react-flow__node.selected [data-canvas-node-borderless] .canvas-image-node-overlay,
+.canvas-space-root [data-canvas-node-image-input-actions]:hover .canvas-image-node-overlay,
+.canvas-space-root .react-flow__node:hover [data-canvas-node-image-input-actions] .canvas-image-node-overlay,
+.canvas-space-root .react-flow__node.selected [data-canvas-node-image-input-actions] .canvas-image-node-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.canvas-space-root [data-canvas-node-borderless]:has(.canvas-resize-corner-active) .canvas-image-node-overlay,
+.canvas-space-root [data-canvas-node-image-input-actions]:has(.canvas-resize-corner-active) .canvas-image-node-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image node: legacy handles hidden by default, show on hover or when selected */
+.canvas-space-root [data-canvas-node-image] .react-flow__handle:not([data-canvas-port]) {
+  opacity: 0 !important;
+  transition: opacity 200ms ease;
+}
+
+.canvas-space-root [data-canvas-node-image]:hover .react-flow__handle:not([data-canvas-port]),
+.canvas-space-root .react-flow__node.selected [data-canvas-node-image] .react-flow__handle:not([data-canvas-port]),
+.canvas-space-root [data-canvas-node-connected] .react-flow__handle:not([data-canvas-port]) {
+  opacity: 1 !important;
+}
+
+/* Image node: resize corner marks only appear on direct corner hover */
+.canvas-space-root [data-canvas-node-image] .canvas-resize-corner-mark {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.canvas-space-root [data-canvas-node-image] .canvas-resize-corner:hover .canvas-resize-corner-mark,
+.canvas-space-root [data-canvas-node-image] .canvas-resize-corner:focus-visible .canvas-resize-corner-mark {
+  opacity: var(--canvas-resize-corner-hover-opacity);
+}
+
+.canvas-space-root [data-canvas-node-image] .canvas-resize-corner-active .canvas-resize-corner-mark {
+  opacity: var(--canvas-resize-corner-active-opacity);
+}
+
+/* Image node: show overlays on hover with 500ms delay */
+.canvas-space-root [data-canvas-node-image] .canvas-image-node-overlay {
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
+  transition-delay: 0ms;
+}
+
+.canvas-space-root [data-canvas-node-image]:hover .canvas-image-node-overlay {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 500ms;
+}
+
+.canvas-space-root .react-flow__node.selected [data-canvas-node-image] .canvas-image-node-overlay {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms;
+}
+
+.canvas-space-root [data-canvas-node-image]:has(.canvas-resize-corner-active) .react-flow__handle {
+  opacity: 1 !important;
+  transition-delay: 0ms;
+}
+
+.canvas-space-root [data-canvas-node-borderless] .canvas-resize-corner-mark {
+  transition: opacity 500ms ease-out;
+}
+
+.canvas-space-root [data-canvas-node-borderless]:has(.canvas-resize-corner-active) .canvas-resize-corner-mark {
+  opacity: var(--canvas-resize-corner-active-opacity);
+}
+
+@keyframes canvasSpaceFlowAnimation {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes canvasSpaceConnectionFlow {
+  from {
+    stroke-dashoffset: 15;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.canvas-space-root .flow-animation {
+  stroke-dasharray: 6 18;
+  animation: canvasSpaceFlowAnimation 1s linear infinite;
+}
+
+/* Connection line animation while dragging from handle */
+.canvas-space-root .connection-drag-animation {
+  stroke-dasharray: 6 9;
+  animation: canvasSpaceConnectionFlow 1s linear infinite;
+  opacity: 0.5;
+}
+
+/* Idle connected edge static subtle styling (avoids continuous main-thread SVG repaints) */
+.canvas-space-root .connection-idle-animation {
+  stroke-dasharray: 6 9;
+  opacity: 0.35;
+}
+
+.canvas-space-root .canvas-group-layer {
+  z-index: -1;
+}
+
+.canvas-space-root .canvas-group-region {
+  --canvas-resize-anchor-border-width: 1px;
+  border: 1px solid var(--canvas-group-border);
+  border-radius: var(--radius-2xl);
+  outline: 4px solid transparent;
+  outline-offset: 0;
+  background: var(--canvas-group-fill);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    outline-color 160ms ease;
+}
+
+.canvas-space-root .canvas-group-region-fill {
+  background: var(--canvas-group-fill);
+  transition: background-color 160ms ease;
+}
+
+.canvas-space-root .canvas-group-region-selected {
+  border-color: var(--canvas-group-border-selected);
+  background: var(--canvas-group-fill);
+}
+
+.canvas-space-root .canvas-group-region-selected {
+  outline: 4px solid var(--canvas-group-glow);
+  outline-offset: 0;
+}
+
+.canvas-space-root .canvas-node-resizable-frame {
+  --canvas-resize-anchor-border-width: 2px;
+}
+
+.canvas-space-root .canvas-resize-corners-group {
+  --canvas-resize-corner-color: var(--canvas-resize-group-color);
+  --canvas-resize-corner-hover-opacity: 0.94;
+  --canvas-resize-corner-active-opacity: 1;
+}
+
+.canvas-space-root .canvas-resize-corners-node {
+  --canvas-resize-node-color: var(--canvas-accent);
+  --canvas-resize-corner-color: var(--canvas-resize-node-color);
+  --canvas-resize-corner-hover-opacity: 0.86;
+  --canvas-resize-corner-active-opacity: 0.96;
+}
+
+.canvas-space-root .canvas-resize-corner {
+  width: var(--canvas-resize-corner-hit-size);
+  height: var(--canvas-resize-corner-hit-size);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+  overflow: visible;
+  border-radius: var(--radius-sm);
+}
+
+.canvas-space-root .canvas-resize-corner-enabled {
+  pointer-events: auto;
+}
+
+.canvas-space-root .canvas-resize-corner:hover,
+.canvas-space-root .canvas-resize-corner:focus-visible {
+  outline: none;
+}
+
+.canvas-space-root .canvas-resize-corner-mark {
+  display: block;
+  width: var(--canvas-resize-corner-arc-size);
+  height: var(--canvas-resize-corner-arc-size);
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  transform-origin: center;
+}
+
+.canvas-space-root .canvas-resize-corner-mark path {
+  fill: none;
+  stroke: var(--canvas-resize-corner-color);
+  stroke-width: var(--canvas-resize-corner-arc-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.canvas-space-root .canvas-resize-corner:hover .canvas-resize-corner-mark,
+.canvas-space-root .canvas-resize-corner:focus-visible .canvas-resize-corner-mark {
+  opacity: var(--canvas-resize-corner-hover-opacity);
+}
+
+.canvas-space-root .canvas-resize-corner-active .canvas-resize-corner-mark {
+  opacity: var(--canvas-resize-corner-active-opacity);
+}
+
+.canvas-space-root .canvas-resize-corner-top-left {
+  left: calc(var(--canvas-resize-corner-offset) * -1);
+  top: calc(var(--canvas-resize-corner-offset) * -1);
+}
+
+.canvas-space-root .canvas-resize-corner-top-left .canvas-resize-corner-mark {
+  transform: rotate(180deg);
+}
+
+.canvas-space-root .canvas-resize-corner-top-right {
+  right: calc(var(--canvas-resize-corner-offset) * -1);
+  top: calc(var(--canvas-resize-corner-offset) * -1);
+}
+
+.canvas-space-root .canvas-resize-corner-top-right .canvas-resize-corner-mark {
+  transform: rotate(-90deg);
+}
+
+.canvas-space-root .canvas-resize-corner-bottom-left {
+  left: calc(var(--canvas-resize-corner-offset) * -1);
+  bottom: calc(var(--canvas-resize-corner-offset) * -1);
+}
+
+.canvas-space-root .canvas-resize-corner-bottom-left .canvas-resize-corner-mark {
+  transform: rotate(90deg);
+}
+
+.canvas-space-root .canvas-resize-corner-bottom-right {
+  right: calc(var(--canvas-resize-corner-offset) * -1);
+  bottom: calc(var(--canvas-resize-corner-offset) * -1);
+}
+
+.canvas-space-root .canvas-node-completion-overlay {
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 2;
+  padding: 2px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: canvasCompletionFade 1200ms cubic-bezier(0.33, 1, 0.68, 1)
+    forwards;
+}
+
+.canvas-space-root .canvas-node-completion-overlay::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    rgba(79, 70, 229, 0.7) 4%,
+    rgba(129, 140, 248, 0.85) 7%,
+    rgba(255, 255, 255, 0.98) 9%,
+    rgba(129, 140, 248, 0.85) 11%,
+    rgba(79, 70, 229, 0.7) 14%,
+    transparent 24%
+  );
+  animation: canvasCompletionRotate 1200ms linear forwards;
+}
+
+@keyframes canvasCompletionRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(720deg);
+  }
+}
+
+@keyframes canvasCompletionFade {
+  0% {
+    opacity: 0;
+    filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.08));
+  }
+  8% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px rgba(79, 70, 229, 0.35))
+      drop-shadow(0 0 36px rgba(79, 70, 229, 0.18));
+  }
+  45% {
+    filter: drop-shadow(0 0 24px rgba(79, 70, 229, 0.45))
+      drop-shadow(0 0 48px rgba(79, 70, 229, 0.22));
+  }
+  65% {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(79, 70, 229, 0.28))
+      drop-shadow(0 0 28px rgba(79, 70, 229, 0.14));
+  }
+  100% {
+    opacity: 0;
+    filter: drop-shadow(0 0 0 rgba(79, 70, 229, 0));
+  }
+}
+
+.canvas-space-root [data-completion-status="succeeded"] {
+  animation: canvasNodeInnerGlow 1200ms ease-out forwards;
+}
+
+@keyframes canvasNodeInnerGlow {
+  0% {
+    box-shadow: none;
+  }
+  10% {
+    box-shadow: inset 0 0 20px 4px rgba(79, 70, 229, 0.08);
+  }
+  40% {
+    box-shadow: inset 0 0 28px 6px rgba(79, 70, 229, 0.12);
+  }
+  65% {
+    box-shadow: inset 0 0 14px 3px rgba(79, 70, 229, 0.05);
+  }
+  100% {
+    box-shadow: none;
+  }
+}

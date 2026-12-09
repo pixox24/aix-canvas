@@ -1,0 +1,620 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@property --template-beam-angle {
+  syntax: "<angle>";
+  initial-value: 135deg;
+  inherits: false;
+}
+
+:root {
+  color-scheme: dark;
+  --font-family-sans: var(--font-inter, Inter), "Segoe UI", Roboto,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  /* === Background — 纯黑分层 === */
+  --color-bg-base: #121212;
+  --color-bg-panel: #1a1a1a;
+  --color-bg-elevated: #242424;
+  --color-bg-surface: #2e2e2e;
+  --color-bg-overlay: rgba(18, 18, 18, 0.72);
+
+  /* === Text === */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b3b3b3;
+  --color-text-emphasis-soft: #cbcbcb;
+  --color-text-emphasis: #fdfdfd;
+  --color-text-inverse: #121212;
+
+  /* === Shared Resonance Loader === */
+  --resonance-loader-bg: #0f0f0f;
+  --resonance-loader-dot-rgb: 255, 255, 255;
+  --resonance-loader-dot-alpha: 0.32;
+  --resonance-loader-text: #e4e4e7;
+
+  /* === Brand Accent — OOXOO Green === */
+  --color-accent-primary: #1ED961;
+  --color-accent-hover: #45E37E;
+  --color-accent-soft: rgba(30, 217, 97, 0.14);
+  --color-accent-secondary: rgba(30, 217, 97, 0.60);
+  --color-accent-muted: rgba(30, 217, 97, 0.30);
+
+  /* === Borders & Focus === */
+  --color-border-subtle: #4d4d4d;
+  --color-border-strong: #7c7c7c;
+  --color-border-accent: var(--color-accent-primary);
+  --color-focus-ring: rgba(30, 217, 97, 0.24);
+
+  /* === Scrollbar — 全局细条规范 === */
+  --scrollbar-subtle-size: 10px;
+  --scrollbar-subtle-border: 3px;
+  --scrollbar-subtle-track: transparent;
+  --scrollbar-subtle-thumb: rgba(77, 77, 77, 0.72);
+  --scrollbar-subtle-thumb-gradient: linear-gradient(180deg,
+      rgba(77, 77, 77, 0.92),
+      rgba(77, 77, 77, 0.68));
+  --scrollbar-subtle-thumb-hover: linear-gradient(180deg,
+      rgba(30, 217, 97, 0.72),
+      rgba(30, 217, 97, 0.52));
+
+  /* === Functional: Info Blue === */
+  --color-info-base: #539df5;
+  --color-info-80: rgba(83, 157, 245, 0.8);
+  --color-info-64: rgba(83, 157, 245, 0.64);
+  --color-info-40: rgba(83, 157, 245, 0.4);
+  --color-info-24: rgba(83, 157, 245, 0.24);
+
+  /* === Functional: AI Purple === */
+  --color-ai-base: #9013FE;
+  --color-ai-80: rgba(144, 19, 254, 0.8);
+  --color-ai-64: rgba(144, 19, 254, 0.64);
+  --color-ai-40: rgba(144, 19, 254, 0.4);
+  --color-ai-24: rgba(144, 19, 254, 0.24);
+
+  /* === Functional: Error Red === */
+  --color-error-base: #f3727f;
+  --color-error-80: rgba(243, 114, 127, 0.8);
+  --color-error-64: rgba(243, 114, 127, 0.64);
+  --color-error-40: rgba(243, 114, 127, 0.4);
+  --color-error-24: rgba(243, 114, 127, 0.24);
+
+  /* === Functional: Success Teal === */
+  --color-success-base: #2DBBA0;
+  --color-success-80: rgba(45, 187, 160, 0.8);
+  --color-success-64: rgba(45, 187, 160, 0.64);
+  --color-success-40: rgba(45, 187, 160, 0.4);
+  --color-success-24: rgba(45, 187, 160, 0.24);
+
+  /* === Functional: Attention Orange === */
+  --color-attention-base: #ffa42b;
+  --color-attention-80: rgba(255, 164, 43, 0.8);
+  --color-attention-64: rgba(255, 164, 43, 0.64);
+  --color-attention-40: rgba(255, 164, 43, 0.4);
+  --color-attention-24: rgba(255, 164, 43, 0.24);
+
+  --color-text-info: var(--color-info-base);
+  --color-text-ai: var(--color-ai-base);
+  --color-text-error: var(--color-error-base);
+  --color-text-success: var(--color-success-base);
+  --color-text-attention: var(--color-attention-base);
+
+  --color-border-info: var(--color-info-40);
+  --color-border-ai: var(--color-ai-40);
+  --color-border-error: var(--color-error-40);
+  --color-border-success: var(--color-success-40);
+  --color-border-attention: var(--color-attention-40);
+
+  --color-bg-info-soft: var(--color-info-24);
+  --color-bg-ai-soft: var(--color-ai-24);
+  --color-bg-error-soft: var(--color-error-24);
+  --color-bg-success-soft: var(--color-success-24);
+  --color-bg-attention-soft: var(--color-attention-24);
+
+  --color-bg-info-strong: var(--color-info-40);
+  --color-bg-ai-strong: var(--color-ai-40);
+  --color-bg-error-strong: var(--color-error-40);
+  --color-bg-success-strong: var(--color-success-40);
+  --color-bg-attention-strong: var(--color-attention-40);
+
+  --color-ring-info: var(--color-info-24);
+  --color-ring-ai: var(--color-ai-24);
+  --color-ring-error: var(--color-error-24);
+  --color-ring-success: var(--color-success-24);
+  --color-ring-attention: var(--color-attention-24);
+
+  --color-status-success: var(--color-success-base);
+  --color-status-warning: var(--color-attention-base);
+  --color-status-error: var(--color-error-base);
+  --color-status-info: var(--color-info-base);
+  --color-status-ai: var(--color-ai-base);
+  --color-status-attention: var(--color-attention-base);
+
+  /* === 圆角 — 偏小圆角体系，实体最大 12px === */
+  --radius-xs: 2px;     /* 内嵌微元素：代码片段、内联标签 */
+  --radius-sm: 4px;     /* Badge、Tag、Chip、小型控件 */
+  --radius-md: 8px;     /* 主力圆角 — 卡片、对话框、输入框、缩略图容器 */
+  --radius-lg: 12px;    /* 封顶圆角 — 大型面板、模态框 */
+  --radius-full: 999px; /* Pill 按钮、搜索框、圆形控件 */
+  /* 已删除: --radius-xl(24px), --radius-2xl(24px) — 超出 12px 上限 */
+
+  /* === Shadows — V2 重阴影体系 === */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 8px 8px rgba(0, 0, 0, 0.3);
+  --shadow-dialog: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-inset: rgb(18, 18, 18) 0px 1px 0px, rgb(124, 124, 124) 0px 0px 0px 1px inset;
+  --shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 24px 72px rgba(0, 0, 0, 0.42);
+  --shadow-focus-ring: 0 0 0 4px var(--color-focus-ring);
+  /* --shadow-accent-glow-sm 已删除 — 与「禁止品牌色 glow」规则矛盾 */
+  --shadow-info-sm: 0 0 12px rgba(83, 157, 245, 0.16);
+  --shadow-ai-sm: 0 0 14px rgba(144, 19, 254, 0.18);
+  --shadow-error-sm: 0 0 12px rgba(243, 114, 127, 0.16);
+  --shadow-success-sm: 0 0 12px rgba(45, 187, 160, 0.16);
+  --shadow-attention-sm: 0 0 12px rgba(255, 164, 43, 0.16);
+
+  --layout-admin-sidebar-width: 248px;
+  --layout-content-max-width: 1440px;
+  --layout-width-workbench: 1200px;
+  --layout-width-list: 960px;
+  --layout-width-form: 640px;
+  --layout-sidebar-expanded: 260px;
+  --layout-sidebar-collapsed: 72px;
+  --layout-topbar-height: 60px;
+
+  --motion-fast: 180ms;
+  --motion-base: 240ms;
+  --motion-slow: 320ms;
+
+  /* === Fluid Typography — clamp(min, linear, max) ===
+     视口范围 320px–1440px 内连续缩放，消除阶梯跳变
+     --text-micro  : 替代 text-[8px] / text-[9px]   (9→11px)
+     --text-label  : 替代 text-[10px]               (10→12px)
+     --text-caption: 替代 text-[11px]               (11→13px)  */
+  --text-micro: clamp(9px, 0.20vw + 8.36px, 11px);
+  --text-label: clamp(10px, 0.18vw + 9.42px, 12px);
+  --text-caption: clamp(11px, 0.18vw + 10.42px, 13px);
+
+  /* === Fluid Icon Sizes ===
+     --icon-xs: 替代 h-3 / h-3.5   (12→14px)
+     --icon-sm: 替代 h-4 / h-4.5   (14→16px)
+     --icon-md: 替代 h-5 / h-6     (16→20px)
+     --icon-lg: 替代 h-7 / h-8     (20→24px)  */
+  --icon-xs: clamp(12px, 0.125vw + 11.6px, 14px);
+  --icon-sm: clamp(14px, 0.18vw + 13.42px, 16px);
+  --icon-md: clamp(16px, 0.36vw + 14.84px, 20px);
+  --icon-lg: clamp(20px, 0.36vw + 18.84px, 24px);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--color-border-subtle);
+    /* Tailwind ring 工具类默认含白色 ring-offset-shadow，
+       在深色主题下会产生白色光晕边框，全局重置为透明消除此问题 */
+    --tw-ring-offset-color: transparent;
+  }
+
+  *:not(.scrollbar-hide) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-subtle-thumb) var(--scrollbar-subtle-track);
+  }
+
+  *:not(.scrollbar-hide)::-webkit-scrollbar {
+    width: var(--scrollbar-subtle-size);
+    height: var(--scrollbar-subtle-size);
+  }
+
+  *:not(.scrollbar-hide)::-webkit-scrollbar-track {
+    background: var(--scrollbar-subtle-track);
+  }
+
+  *:not(.scrollbar-hide)::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-subtle-thumb-gradient);
+    border: var(--scrollbar-subtle-border) solid transparent;
+    border-radius: var(--radius-full);
+    background-clip: padding-box;
+  }
+
+  *:not(.scrollbar-hide):hover::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-subtle-thumb-hover);
+    border: var(--scrollbar-subtle-border) solid transparent;
+    background-clip: padding-box;
+  }
+
+  html {
+    background: var(--color-bg-base);
+    color: var(--color-text-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-base text-primary antialiased;
+    min-height: 100dvh;
+    margin: 0;
+    font-family: var(--font-family-sans);
+    background: var(--color-bg-base);
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: rgba(30, 217, 97, 0.24);
+    color: var(--color-text-primary);
+  }
+
+  [data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast] {
+    --ooxoo-toast-accent: var(--color-text-secondary);
+    --ooxoo-toast-border: var(--color-border-subtle);
+  }
+
+  [data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast] [data-title] {
+    color: var(--color-text-primary);
+  }
+
+  [data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast] [data-description] {
+    color: var(--color-text-secondary);
+  }
+
+  [data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast] [data-icon] {
+    color: var(--ooxoo-toast-accent);
+  }
+}
+
+@layer utilities {
+  @keyframes me-fade-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes template-card-beam-orbit {
+    from {
+      --template-beam-angle: 0deg;
+    }
+
+    to {
+      --template-beam-angle: 360deg;
+    }
+  }
+
+  .template-shimmer-card {
+    position: relative;
+    isolation: isolate;
+    --template-beam-angle: 135deg;
+  }
+
+  /* Crisp 1px orbiting silver-white hairline beam on hover/focus */
+  .template-shimmer-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background: conic-gradient(
+      from var(--template-beam-angle),
+      transparent 0deg,
+      transparent 268deg,
+      rgba(255, 255, 255, 0.08) 304deg,
+      rgba(244, 244, 245, 0.36) 334deg,
+      rgba(255, 255, 255, 0.78) 349deg,
+      rgba(244, 244, 245, 0.22) 356deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Whisper-soft ambient halo accompanying the orbiting silver beam */
+  .template-shimmer-card::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    filter: blur(5px);
+    background: conic-gradient(
+      from var(--template-beam-angle),
+      transparent 0deg,
+      transparent 285deg,
+      rgba(255, 255, 255, 0.14) 326deg,
+      rgba(255, 255, 255, 0.32) 348deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .template-shimmer-card:hover::before,
+  .template-shimmer-card:focus-visible::before {
+    opacity: 1;
+    animation: template-card-beam-orbit 3.8s linear infinite;
+  }
+
+  .template-shimmer-card:hover::after,
+  .template-shimmer-card:focus-visible::after {
+    opacity: 0.72;
+    animation: template-card-beam-orbit 3.8s linear infinite;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-subtle {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-subtle-thumb) var(--scrollbar-subtle-track);
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar {
+    width: var(--scrollbar-subtle-size);
+    height: var(--scrollbar-subtle-size);
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-track {
+    background: var(--scrollbar-subtle-track);
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-subtle-thumb-gradient);
+    border: var(--scrollbar-subtle-border) solid transparent;
+    border-radius: var(--radius-full);
+    background-clip: padding-box;
+  }
+
+  .scrollbar-subtle:hover::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-subtle-thumb-hover);
+    border: var(--scrollbar-subtle-border) solid transparent;
+    background-clip: padding-box;
+  }
+
+  .focus-ring {
+    outline: none;
+    box-shadow: 0 0 0 1px var(--color-border-accent), 0 0 0 4px var(--color-focus-ring);
+  }
+
+  .field-accent-ring {
+    transition:
+      border-color var(--motion-base),
+      box-shadow var(--motion-base),
+      background-color var(--motion-base),
+      color var(--motion-base),
+      transform var(--motion-base);
+  }
+
+  .field-accent-ring:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .field-accent-ring:focus-visible,
+  .field-accent-ring:focus-within,
+  .field-accent-ring.is-active {
+    outline: none;
+    border-color: var(--color-border-accent);
+    box-shadow:
+      0 0 0 1px var(--color-border-accent),
+      0 0 0 4px var(--color-focus-ring);
+  }
+
+  .field-success-ring {
+    transition:
+      border-color var(--motion-base),
+      box-shadow var(--motion-base),
+      background-color var(--motion-base),
+      color var(--motion-base),
+      transform var(--motion-base);
+  }
+
+  .field-success-ring:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .field-success-ring:focus-visible,
+  .field-success-ring:focus-within,
+  .field-success-ring.is-active {
+    outline: none;
+    border-color: var(--color-border-success);
+    box-shadow:
+      0 0 0 1px var(--color-border-success),
+      0 0 0 4px var(--color-ring-success);
+  }
+
+  .field-info-ring,
+  .field-ai-ring,
+  .field-error-ring,
+  .field-attention-ring {
+    transition:
+      border-color var(--motion-base),
+      box-shadow var(--motion-base),
+      background-color var(--motion-base),
+      color var(--motion-base),
+      transform var(--motion-base);
+  }
+
+  .field-info-ring:hover,
+  .field-ai-ring:hover,
+  .field-error-ring:hover,
+  .field-attention-ring:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .field-info-ring:focus-visible,
+  .field-info-ring:focus-within,
+  .field-info-ring.is-active {
+    outline: none;
+    border-color: var(--color-border-info);
+    box-shadow:
+      0 0 0 1px var(--color-border-info),
+      0 0 0 4px var(--color-ring-info);
+  }
+
+  .field-ai-ring:focus-visible,
+  .field-ai-ring:focus-within,
+  .field-ai-ring.is-active {
+    outline: none;
+    border-color: var(--color-border-ai);
+    box-shadow:
+      0 0 0 1px var(--color-border-ai),
+      0 0 0 4px var(--color-ring-ai);
+  }
+
+  .field-error-ring:focus-visible,
+  .field-error-ring:focus-within,
+  .field-error-ring.is-active {
+    outline: none;
+    border-color: var(--color-border-error);
+    box-shadow:
+      0 0 0 1px var(--color-border-error),
+      0 0 0 4px var(--color-ring-error);
+  }
+
+  .field-attention-ring:focus-visible,
+  .field-attention-ring:focus-within,
+  .field-attention-ring.is-active {
+    outline: none;
+    border-color: var(--color-border-attention);
+    box-shadow:
+      0 0 0 1px var(--color-border-attention),
+      0 0 0 4px var(--color-ring-attention);
+  }
+
+  .me-divider {
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        var(--color-border-subtle) 18%,
+        color-mix(in srgb, var(--color-border-subtle) 60%, transparent) 50%,
+        var(--color-border-subtle) 82%,
+        transparent);
+  }
+
+  .me-divider-soft {
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        color-mix(in srgb, var(--color-border-subtle) 52%, transparent) 20%,
+        color-mix(in srgb, var(--color-border-subtle) 32%, transparent) 50%,
+        color-mix(in srgb, var(--color-border-subtle) 52%, transparent) 80%,
+        transparent);
+  }
+
+  .me-reveal {
+    animation: me-fade-up 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .me-reveal-delay-1 {
+    animation-delay: 80ms;
+  }
+
+  .me-reveal-delay-2 {
+    animation-delay: 160ms;
+  }
+
+  .community-masonry-shell {
+    column-count: 2;
+    column-gap: 12px;
+  }
+
+  .community-masonry-item {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+
+  @media (min-width: 1280px) {
+    .community-masonry-shell {
+      column-count: 3;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .community-masonry-shell {
+      column-count: 4;
+    }
+  }
+
+  @media (min-width: 1680px) {
+    .community-masonry-shell {
+      column-count: 5;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .community-masonry-shell {
+      column-count: 6;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  .template-shimmer-card:hover::before,
+  .template-shimmer-card:focus-visible::before {
+    animation: none !important;
+    background: rgba(255, 255, 255, 0.28) !important;
+  }
+
+  .template-shimmer-card:hover::after,
+  .template-shimmer-card:focus-visible::after {
+    opacity: 0 !important;
+  }
+}
