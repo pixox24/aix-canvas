@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="450" viewBox="0 0 1200 450"
+     role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Aix画布 Local-First 系统架构与多模态 AI 网关</title>
+  <desc id="arch-desc">三层架构图：左侧为浏览器本地 ReactFlow 节点引擎与 IndexedDB 离线存储，中间为 Next.js 无状态安全代理网关（含 SSRF/CSRF 防护与双轨 BYOK 鉴权），右侧为基于 Vercel AI SDK 接入的 6 大多模态 Provider。</desc>
+
+  <defs>
+    <pattern id="arch-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#27272A" opacity="0.7" />
+    </pattern>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1ED961" />
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8" />
+    </marker>
+    <marker id="arrow-indigo-left" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#818CF8" />
+    </marker>
+  </defs>
+
+  <!-- Outer Dark Studio Frame -->
+  <rect x="0.5" y="0.5" width="1199" height="449" rx="20" fill="#0F0F10" stroke="#303036" stroke-width="1" />
+  <rect x="1" y="1" width="1198" height="448" rx="19.5" fill="url(#arch-dots)" />
+
+  <!-- Top Header Strip -->
+  <g transform="translate(40 30)">
+    <rect x="0" y="6" width="12" height="12" rx="2.5" fill="#FAFAFA" />
+    <text x="24" y="20"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="24" font-weight="700" fill="#FAFAFA">Local-First 双轨架构</text>
+    <text x="284" y="19"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="18" fill="#A1A1AA">数据永留本地浏览器 · 代理层无状态不落盘 · 6 大模型生态即插即用</text>
+  </g>
+  <line x1="40" y1="68" x2="1160" y2="68" stroke="#27272A" stroke-width="1" />
+
+  <!-- ==================== COLUMN 1: BROWSER LOCAL-FIRST (x=40, w=336) ==================== -->
+  <g transform="translate(40 92)">
+    <rect x="0" y="0" width="336" height="320" rx="14" fill="#151518" stroke="#2C2C32" stroke-width="1.2" />
+    <rect x="0" y="0" width="336" height="4" rx="2" fill="#1ED961" />
+
+    <text x="20" y="38"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="22" font-weight="700" fill="#FAFAFA">1. 浏览器本地工作台</text>
+    <text x="20" y="64"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="14.5" fill="#86EFAC">BROWSER · ZERO DATABASE</text>
+
+    <!-- Sub-card 1 -->
+    <rect x="16" y="84" width="304" height="68" rx="10" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+    <text x="30" y="112"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="18.5" font-weight="600" fill="#F4F4F5">ReactFlow DAG 并发引擎</text>
+    <text x="30" y="138"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="15" fill="#A1A1AA">10 类节点 · 同层并发上限 3 · ⌘K 面板</text>
+
+    <!-- Sub-card 2 -->
+    <rect x="16" y="164" width="304" height="68" rx="10" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+    <text x="30" y="192"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="18.5" font-weight="600" fill="#F4F4F5">IndexedDB 离线持久化</text>
+    <text x="30" y="218"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="15" fill="#A1A1AA">画板快照 · 原图/缩略图 Blob · 素材库</text>
+
+    <!-- Sub-card 3 -->
+    <rect x="16" y="244" width="304" height="58" rx="10" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+    <text x="30" y="270"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="18" font-weight="600" fill="#F4F4F5">.canvas.zip 离线便携包</text>
+    <text x="30" y="292"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="15" fill="#A1A1AA">流式二进制打包 · 跨设备无损迁移还原</text>
+  </g>
+
+  <!-- Connector 1 -> 2 (gap x=376..432, center=404) -->
+  <g>
+    <line x1="382" y1="226" x2="424" y2="226" stroke="#1ED961" stroke-width="2.2" marker-end="url(#arrow-emerald)" />
+    <text x="404" y="213" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="13" font-weight="600" fill="#86EFAC">BYOK</text>
+    <line x1="384" y1="276" x2="426" y2="276" stroke="#818CF8" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#arrow-indigo-left)" />
+    <text x="404" y="297" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="12.5" font-weight="600" fill="#A5B4FC">STREAM</text>
+  </g>
+
+  <!-- ==================== COLUMN 2: STATELESS NEXT.JS GATEWAY (x=432, w=336) ==================== -->
+  <g transform="translate(432 92)">
+    <rect x="0" y="0" width="336" height="320" rx="14" fill="#151518" stroke="#2C2C32" stroke-width="1.2" />
+    <rect x="0" y="0" width="336" height="4" rx="2" fill="#6366F1" />
+
+    <text x="20" y="38"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="22" font-weight="700" fill="#FAFAFA">2. 无状态 AI 安全网关</text>
+    <text x="20" y="64"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="14.5" fill="#A5B4FC">NEXT.JS 15 · APP ROUTER API</text>
+
+    <!-- Sub-card 1 -->
+    <rect x="16" y="84" width="304" height="68" rx="10" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+    <text x="30" y="112"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="18.5" font-weight="600" fill="#F4F4F5">双轨鉴权 · 密钥隔离</text>
+    <text x="30" y="138"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="15" fill="#A1A1AA">BYOK 优先于 .env · 服务端密钥不回传</text>
+
+    <!-- Sub-card 2 -->
+    <rect x="16" y="164" width="304" height="68" rx="10" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+    <text x="30" y="192"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="18.5" font-weight="600" fill="#F4F4F5">流式文本与多模态生图路由</text>
+    <text x="30" y="218"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="13.5" fill="#C7D2FE">/api/ai/text · /image · /models</text>
+
+    <!-- Sub-card 3 -->
+    <rect x="16" y="244" width="304" height="58" rx="10" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+    <text x="30" y="270"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="18" font-weight="600" fill="#F4F4F5">工程安全防护基线</text>
+    <text x="30" y="292"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="15" fill="#A1A1AA">SSRF 拦截 · CSRF 校验 · Fake-IP 识别</text>
+  </g>
+
+  <!-- Connector 2 -> 3 (gap x=768..824, center=796) -->
+  <g>
+    <line x1="774" y1="252" x2="816" y2="252" stroke="#818CF8" stroke-width="2.2" marker-end="url(#arrow-indigo)" />
+    <text x="796" y="238" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="13" font-weight="600" fill="#A5B4FC">SDK</text>
+  </g>
+
+  <!-- ==================== COLUMN 3: 6 MULTIMODAL PROVIDERS (x=824, w=336) ==================== -->
+  <g transform="translate(824 92)">
+    <rect x="0" y="0" width="336" height="320" rx="14" fill="#151518" stroke="#2C2C32" stroke-width="1.2" />
+    <rect x="0" y="0" width="336" height="4" rx="2" fill="#F59E0A" />
+
+    <text x="20" y="38"
+          font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif"
+          font-size="22" font-weight="700" fill="#FAFAFA">3. 多模态模型生态</text>
+    <text x="20" y="64"
+          font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="14.5" fill="#FDE68A">VERCEL AI SDK · 6 PROVIDERS</text>
+
+    <!-- 2x3 Provider Grid (inner width 304 -> 146 + 12 + 146) -->
+    <!-- Row 1 -->
+    <g transform="translate(16 84)">
+      <rect x="0" y="0" width="146" height="66" rx="9" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+      <text x="14" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17.5" font-weight="600" fill="#FAFAFA">OpenAI</text>
+      <text x="14" y="52" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" fill="#A1A1AA">GPT-5.2 / Image</text>
+
+      <rect x="158" y="0" width="146" height="66" rx="9" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+      <text x="172" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17.5" font-weight="600" fill="#FAFAFA">Google Gemini</text>
+      <text x="172" y="52" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" fill="#A1A1AA">Gemini 2.5 / 3.1</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(16 160)">
+      <rect x="0" y="0" width="146" height="66" rx="9" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+      <text x="14" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17.5" font-weight="600" fill="#FAFAFA">Anthropic</text>
+      <text x="14" y="52" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" fill="#A1A1AA">Claude 4.6 文本</text>
+
+      <rect x="158" y="0" width="146" height="66" rx="9" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+      <text x="172" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17.5" font-weight="600" fill="#FAFAFA">Fal.ai</text>
+      <text x="172" y="52" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" fill="#A1A1AA">FLUX 2 / BiRefNet</text>
+    </g>
+
+    <!-- Row 3 -->
+    <g transform="translate(16 236)">
+      <rect x="0" y="0" width="146" height="66" rx="9" fill="#1D1D22" stroke="#2E2E36" stroke-width="1" />
+      <text x="14" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="17.5" font-weight="600" fill="#FAFAFA">Replicate</text>
+      <text x="14" y="52" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" fill="#A1A1AA">FLUX / 超分去背</text>
+
+      <rect x="158" y="0" width="146" height="66" rx="9" fill="#1D1D22" stroke="#F59E0A" stroke-opacity="0.45" stroke-width="1" />
+      <text x="172" y="29" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="17.5" font-weight="600" fill="#FDE68A">OpenAI 兼容</text>
+      <text x="172" y="52" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" fill="#A1A1AA">DeepSeek / Ollama</text>
+    </g>
+  </g>
+</svg>
