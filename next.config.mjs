@@ -1,4 +1,5 @@
 const isDev = process.env.NODE_ENV !== "production";
+const isVercel = Boolean(process.env.VERCEL);
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -12,12 +13,12 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'self'",
+  "frame-ancestors 'self' https://lifenghua-portfolio.vercel.app https://*.vercel.app http://localhost:* http://127.0.0.1:*",
 ].join("; ");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  distDir: process.env.NEXT_DIST_DIR || ".next",
+  distDir: isVercel ? ".next" : process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   eslint: {
     ignoreDuringBuilds: true,
@@ -28,7 +29,6 @@ const nextConfig = {
         source: "/(.*)",
         headers: [
           { key: "Content-Security-Policy", value: contentSecurityPolicy },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {

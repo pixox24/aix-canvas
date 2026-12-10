@@ -9,4 +9,5 @@ coverage/
 .env*.local
 *.tsbuildinfo
 next-env.d.ts
+.vercel
 .DS_Store

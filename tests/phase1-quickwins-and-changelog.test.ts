@@ -115,14 +115,93 @@ test("Phase 1: CHANGELOG.md parses into structured releases and exposes feature 
   const raw = readFileSync(join(process.cwd(), "CHANGELOG.md"), "utf8");
   const releases = parseChangelogMarkdown(raw);
 
-  assert.ok(releases.length >= 5, "CHANGELOG.md should record project release history");
-  assert.equal(releases[0]?.version, "v0.5.1");
-  assert.ok(releases.some((r) => r.version === "v0.5.0"));
+  assert.ok(releases.length >= 6, "CHANGELOG.md should record project release history");
+  assert.equal(releases[0]?.version, "v0.5.2");
   assert.ok(
-    releases[0]!.items.some((item) => item.kind === "fix"),
-    "Latest patch release should include bug fix entries"
+    releases[0]!.items.some((item) => item.kind === "improvement"),
+    "Latest release should include improvement entries"
   );
+  const v051 = releases.find((r) => r.version === "v0.5.1");
+  assert.ok(v051, "v0.5.1 release should be preserved");
+  assert.ok(
+    v051.items.some((item) => item.kind === "fix"),
+    "v0.5.1 patch release should include bug fix entries"
+  );
+  assert.ok(releases.some((r) => r.version === "v0.5.0"));
   assert.ok(AIX_CANVAS_FEATURES.length >= 4);
+});
+
+test("v0.5.2: next.config.mjs allows portfolio iframe embedding and aligns Vercel distDir", async () => {
+  const { pathToFileURL } = await import("node:url");
+  const configPath = join(process.cwd(), "next.config.mjs");
+
+  const prevVercel = process.env.VERCEL;
+  const prevDistDir = process.env.NEXT_DIST_DIR;
+
+  try {
+    delete process.env.VERCEL;
+    process.env.NEXT_DIST_DIR = ".next-build";
+    const localMod = (await import(
+      `${pathToFileURL(configPath).href}?case=local`
+    )) as {
+      default: {
+        distDir?: string;
+        headers?: () => Promise<
+          Array<{ source: string; headers: Array<{ key: string; value: string }> }>
+        >;
+      };
+    };
+    assert.equal(localMod.default.distDir, ".next-build");
+
+    process.env.VERCEL = "1";
+    process.env.NEXT_DIST_DIR = ".next-build";
+    const vercelMod = (await import(
+      `${pathToFileURL(configPath).href}?case=vercel`
+    )) as {
+      default: {
+        distDir?: string;
+        headers?: () => Promise<
+          Array<{ source: string; headers: Array<{ key: string; value: string }> }>
+        >;
+      };
+    };
+    assert.equal(vercelMod.default.distDir, ".next");
+
+    const headerRules = (await vercelMod.default.headers?.()) ?? [];
+    const globalRule = headerRules.find((rule) => rule.source === "/(.*)");
+    assert.ok(globalRule, "Global security header rule must exist");
+
+    const headerMap = new Map(
+      globalRule.headers.map((entry) => [entry.key, entry.value])
+    );
+    assert.equal(
+      headerMap.has("X-Frame-Options"),
+      false,
+      "X-Frame-Options must be removed so CSP frame-ancestors governs iframe embedding"
+    );
+    assert.equal(headerMap.get("X-Content-Type-Options"), "nosniff");
+    assert.equal(
+      headerMap.get("Referrer-Policy"),
+      "strict-origin-when-cross-origin"
+    );
+    assert.equal(
+      headerMap.get("Permissions-Policy"),
+      "camera=(), microphone=(), geolocation=()"
+    );
+
+    const csp = headerMap.get("Content-Security-Policy") ?? "";
+    assert.ok(
+      csp.includes(
+        "frame-ancestors 'self' https://lifenghua-portfolio.vercel.app https://*.vercel.app http://localhost:* http://127.0.0.1:*"
+      ),
+      `Unexpected CSP frame-ancestors directive: ${csp}`
+    );
+  } finally {
+    if (prevVercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = prevVercel;
+    if (prevDistDir === undefined) delete process.env.NEXT_DIST_DIR;
+    else process.env.NEXT_DIST_DIR = prevDistDir;
+  }
 });
 
 test("v0.5.1 regression: ImageEdit output prefers edited image over stale source imageSrc and syncs all output fields", async () => {

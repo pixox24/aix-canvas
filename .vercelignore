@@ -1,0 +1,8 @@
+.env
+.env*.local
+.next
+.next-build
+.next-dev
+*.tsbuildinfo
+coverage
+.DS_Store
