@@ -13,7 +13,7 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'self' https://lifenghua-portfolio.vercel.app https://*.vercel.app http://localhost:* http://127.0.0.1:*",
+  "frame-ancestors 'self' https://lifenghua.fluxstar.io https://*.fluxstar.io https://lifenghua-portfolio.vercel.app https://*.vercel.app http://localhost:* http://127.0.0.1:*",
 ].join("; ");
 
 /** @type {import('next').NextConfig} */

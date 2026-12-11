@@ -5,6 +5,7 @@
 ## [v0.5.2] · 2026-12-10 — 适配 Vercel 生产部署与跨站 iframe 嵌入
 
 ### ⚡ 体验优化
+- **放行 fluxstar.io iframe 嵌入试玩**：扩展 `Content-Security-Policy` 的 `frame-ancestors` 策略允许 `fluxstar.io` 家族域名（`https://lifenghua.fluxstar.io` 及 `https://*.fluxstar.io`）通过 iframe 嵌入。
 - **放行个人站 iframe 嵌入试玩**：将 `Content-Security-Policy` 中的 `frame-ancestors` 精确更新为允许个人站与本地开发域名嵌入，并移除强制拦截跨域 iframe 的 `X-Frame-Options: SAMEORIGIN`，同时保留其余安全响应头。
 - **Vercel 纯 BYOK 生产构建兼容**：在 `next.config.mjs` 中为 Vercel 构建环境自动回落至默认 `.next` 输出目录，新增 `.vercelignore` 排除本地环境与构建缓存文件，确保纯浏览器 BYOK 模式零密钥泄露部署。
 
